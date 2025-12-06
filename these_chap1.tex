@@ -22,17 +22,27 @@
 	
 	\section{Les régimes d’écoulement des gaz}
 	
-	La caractérisation des régimes d’écoulement se fait généralement à l’aide du nombre de Knudsen $Kn$, défini par :
+	La nature d’un écoulement gazeux dépend fortement de la rareté des collisions moléculaires. Pour caractériser cette rareté, on utilise le nombre de Knudsen $Kn$, défini par :
 	\begin{equation}
-		Kn = \frac{\lambda}{L}
+		Kn = \frac{\lambda}{L},
 	\end{equation}
-	où $\lambda$ est le libre parcours moyen des molécules et $L$ une longueur caractéristique du système \cite{cercignani1988, karniadakis2005}. On distingue principalement trois régimes :
+	où $\lambda$ représente le libre parcours moyen des molécules et $L$ une dimension caractéristique du domaine étudié \cite{cercignani1988, karniadakis2005}. Ce nombre sans dimension permet de déterminer dans quelle mesure les modèles continus classiques restent valides ou doivent être remplacés par une approche cinétique.
+	
+	Trois grandes catégories d’écoulement peuvent être distinguées :
 	
 	\begin{itemize}
-		\item \textbf{Régime continuum} ($Kn < 0.01$) : les effets moléculaires sont négligeables et les équations de Navier-Stokes sont suffisantes.
-		\item \textbf{Régime intermédiaire} ($0.01 < Kn < 0.1$) : les effets moléculaires deviennent significatifs et des modèles hybrides sont nécessaires.
-		\item \textbf{Régime libre} ($Kn > 0.1$) : les collisions moléculaires deviennent rares, nécessitant une description cinétique \cite{sone2007, garcia1999}.
+		\item \textbf{Régime continuum ($Kn < 0.01$)} :  
+		Les collisions moléculaires sont suffisamment fréquentes pour que le gaz puisse être considéré comme un fluide continu. Les équations de Navier–Stokes fournissent une description fiable du comportement du gaz, avec des conditions aux limites classiques (adhérence, par exemple).
+		
+		\item \textbf{Régime de transition ($0.01 < Kn < 0.1$)} :  
+		Dans ce régime intermédiaire, les effets de raréfaction commencent à influencer l’écoulement. Les modèles continus doivent être modifiés par des conditions limites corrigées (slip velocity, jump temperature) ou par des approches hybrides combinant hydrodynamique et cinétique \cite{hadjiconstantinou2003}.
+		
+		\item \textbf{Régime raréfié ou libre ($Kn > 0.1$)} :  
+		Les collisions entre molécules deviennent rares par rapport à leurs interactions avec les parois. Les équations de Navier–Stokes ne sont plus applicables. La description correcte nécessite l’utilisation de modèles cinétiques, tels que l’équation de Boltzmann ou ses simplifications (BGK, ES-BGK), ainsi que des méthodes numériques adaptées comme le DSMC \cite{sone2007, garcia1999}.
 	\end{itemize}
+	
+	L’analyse du nombre de Knudsen est donc essentielle pour choisir le modèle physique et la méthode numérique appropriés pour simuler un écoulement donné. Son rôle est d’autant plus important dans les domaines modernes tels que la microfluidique, les MEMS ou l’aérodynamique spatiale, où les régimes de transition et de raréfaction sont très fréquents.
+	
 	
 	\section{Modèles cinétiques pour les gaz raréfiés}
 	
